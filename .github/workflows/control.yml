@@ -1,0 +1,17 @@
+name: Control de la página
+on:
+  push:
+  schedule:
+    - cron: "17 12 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dar tiempo a que se publique
+        if: github.event_name == 'push'
+        run: sleep 90
+      - run: python3 .github/control.py
